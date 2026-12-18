@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+dist/
+build/
+*.zip
+*.sha256
+manifest.json
+.DS_Store
