@@ -1,6 +1,25 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <title>掃得清 ScanClear Pro by LightSalt — 文件掃描＋OCR</title><meta name="description" content="本機優先文件掃描、OCR、名片收據抽取、AI 可選校對。首次 OCR 需網絡下載引擎，圖片不上載。">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"><style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
+</head>
 <body>
 <header><img src="icons/icon-192.png" alt=""><div><h1 data-i18n="appName">掃得清 ScanClear Pro by LightSalt</h1><p data-i18n="tagline"></p></div>
 <div class="row" style="margin-left:auto">
@@ -55,8 +74,6 @@
 <div class="row"><button id="backupBtn"></button><label class="btn"><span data-i18n="restoreBackup"></span><input id="restoreInput" type="file" accept=".json" hidden></label>
 <button id="undoBtn" hidden></button></div></section>
 
-<div id="adSlot" class="ad" hidden><span data-i18n="adDemo"></span> <button id="adClose"></button></div>
-
 <section class="card adv" id="aiCard"><h2 data-i18n="aiKeys"></h2><p class="warn" data-i18n="keySafe"></p>
 <div id="providerGuide"></div><div id="agentSlots"></div></section>
 
@@ -66,15 +83,13 @@
 <label><input id="contrastChk" type="checkbox" style="width:auto"> <span data-i18n="highContrast"></span></label>
 <label><input id="motionChk" type="checkbox" style="width:auto"> <span data-i18n="reduceMotion"></span></label>
 <label><input id="focusChk" type="checkbox" style="width:auto"> <span data-i18n="focusMode"></span></label>
-<label><input id="churchChk" type="checkbox" style="width:auto"> <span data-i18n="churchMode"></span></label>
-<label><input id="paidChk" type="checkbox" style="width:auto"> <span data-i18n="paidNoAd"></span></label>
-<details><summary data-i18n="help"></summary><p data-i18n="step1"></p><p data-i18n="step2"></p><p data-i18n="step3"></p><p class="muted">掃得清 ScanClear Pro by LightSalt v1.1.0 · MIT · <span data-i18n="offlineNote"></span></p></details>
+<details><summary data-i18n="help"></summary><p data-i18n="step1"></p><p data-i18n="step2"></p><p data-i18n="step3"></p><p class="muted">掃得清 ScanClear Pro by LightSalt v1.1.1 · MIT · <span data-i18n="offlineNote"></span></p></details>
 </section></main>
 <script src="core.js"></script><script src="app.js"></script>
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.1.0",REPO="matthewksc1219/scanclear-pro",REMOTE=1;
+var CUR="1.1.1",REPO="matthewksc1219/scanclear-pro",REMOTE=1;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

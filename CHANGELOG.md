@@ -1,4 +1,6 @@
 # Changelog
+## v1.1.1 (2026-12-19)
+- 冇廣告版（Kenny 2026-12-19 22:59 定案）：移除廣告示範位、付費去廣告開關同只用嚟隱藏廣告嘅教會模式開關；唔賣廣告、冇付費牆，任何人都可以用。
 ## v1.1.0 (2026-12-19)
 - 可搜尋 PDF 匯出：OCR 文字以隱形文字層嵌入 PDF（Type0 Identity-H＋ToUnicode CMap），繁體、簡體、英文都可喺閱讀器搜尋／複製；全程本機生成、唔上傳，唔使再靠 TXT 做中文搜尋。未做 OCR 時匯出會提示 PDF 只有圖片。
 - 英文名更新為「ScanClear Pro by LightSalt」，全名「掃得清 ScanClear Pro by LightSalt」（中文主名）；倉庫名、URL、識別碼不變。

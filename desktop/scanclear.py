@@ -3,7 +3,7 @@
 Honest degradation: if tesseract is missing, OCR commands explain how to install it
 instead of fabricating text. MIT."""
 import argparse, json, os, re, shutil, subprocess, sys
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 LANGS = {"tra": "chi_tra+eng", "sim": "chi_sim+eng", "eng": "eng"}
 
 def extract_business_card(text):

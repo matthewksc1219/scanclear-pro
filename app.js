@@ -1,6 +1,6 @@
 'use strict';const C=window.ScanClearCore;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lang=localStorage.getItem('sc-lang')||'zh-Hant',advanced=localStorage.getItem('sc-mode')==='advanced';
-let audience=localStorage.getItem('sc-aud')||'adult',scanMode='doc',enhance='color',pages=[],docs=[],lastDeleted=null,adClosed=false,stream=null;
+let audience=localStorage.getItem('sc-aud')||'adult',scanMode='doc',enhance='color',pages=[],docs=[],lastDeleted=null,stream=null;
 const t=k=>C.t(lang,k);
 function applyI18n(){document.documentElement.lang=lang;$$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
  $('#modeToggle').textContent=advanced?t('general'):t('advanced');$('#modeToggle').setAttribute('aria-pressed',advanced);
@@ -17,11 +17,10 @@ function applyI18n(){document.documentElement.lang=lang;$$('[data-i18n]').forEac
  $$('[data-ai]').forEach(b=>b.textContent=t({proof:'aiProof',summary:'aiSummary',translate:'aiTranslate',name:'aiName',table:'aiTable',ask:'aiAsk'}[b.dataset.ai]));
  $('#saveBtn').textContent=t('saveDoc');$('#expPdf').textContent=t('exportPdf');$('#expTxt').textContent=t('exportTxt');$('#expMd').textContent=t('exportMd');
  $('#expPng').textContent=t('exportPng');$('#expJpg').textContent=t('exportJpg');$('#expCsv').textContent=t('tableExport');$('#printBtn').textContent=t('print');
- $('#searchBox').placeholder=t('search');$('#backupBtn').textContent=t('backup');$('#undoBtn').textContent=t('undo');$('#adClose').textContent=t('adClose');
+ $('#searchBox').placeholder=t('search');$('#backupBtn').textContent=t('backup');$('#undoBtn').textContent=t('undo');
  [...$('#audSel').options].forEach(o=>o.textContent=t({adult:'audAdult',child:'audChild',teen:'audTeen',senior:'audSenior',sen:'audSen'}[o.value]));
- renderPages();renderDocs();renderAgents();updateAd();}
-function updateAd(){const show=C.shouldShowAd({audience,focus:$('#focusChk').checked,church:$('#churchChk').checked,paid:$('#paidChk').checked,adClosed,screen:'library'});
- $('#adSlot').hidden=!show||audience==='child'; if(audience==='child'){$('#aiCard').style.display='none';}else if(advanced)$('#aiCard').style.display='';}
+ renderPages();renderDocs();renderAgents();updateAudienceUi();}
+function updateAudienceUi(){ if(audience==='child'){$('#aiCard').style.display='none';}else if(advanced)$('#aiCard').style.display='';}
 $('#langSel').value=lang;$('#langSel').onchange=e=>{lang=e.target.value;localStorage.setItem('sc-lang',lang);applyI18n();};
 $('#modeToggle').onclick=()=>{advanced=!advanced;localStorage.setItem('sc-mode',advanced?'advanced':'general');applyI18n();};
 $$('.mode').forEach(b=>b.onclick=()=>{scanMode=b.dataset.mode;$$('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -176,14 +175,13 @@ $$('[data-ai]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.ai;$('#askWr
  $('#aiOut').textContent='…';try{$('#aiOut').textContent=await aiChat(agents[0],prompts[kind]+txt);}
  catch(e){$('#aiOut').textContent=t('aiNoKey')+' ('+e.message+')';}});
 /* Settings / audience */
-function applyAudience(){$('#audSel').value=audience;document.body.classList.toggle('font-xl',audience==='senior');
+function applyAudience(){$('#audSel').value=audience;document.body.classList.toggle('focus-mode',$('#focusChk').checked);document.body.classList.toggle('font-xl',audience==='senior');
  document.body.classList.toggle('reduce-motion',audience==='sen'||$('#motionChk').checked);
- if(audience==='sen')$('#focusChk').checked=true;updateAd();}
+ if(audience==='sen')$('#focusChk').checked=true;updateAudienceUi();}
 $('#audSel').onchange=e=>{audience=e.target.value;localStorage.setItem('sc-aud',audience);applyAudience();};
 $('#fontSel').onchange=e=>{document.body.classList.remove('font-lg','font-xl');if(e.target.value)document.body.classList.add(e.target.value);};
 $('#contrastChk').onchange=e=>document.body.classList.toggle('contrast',e.target.checked);
-$('#motionChk').onchange=applyAudience;$('#focusChk').onchange=updateAd;$('#churchChk').onchange=updateAd;$('#paidChk').onchange=updateAd;
-$('#adClose').onclick=()=>{adClosed=true;updateAd();};
+$('#motionChk').onchange=applyAudience;$('#focusChk').onchange=applyAudience;
 /* Wizard */
 let wizStep=0;const wizSteps=[()=>t('audience'),()=>t('step1'),()=>t('aiKeys')];
 function showWizard(){if(localStorage.getItem('sc-wiz'))return;$('#wizard').hidden=false;renderWiz();}

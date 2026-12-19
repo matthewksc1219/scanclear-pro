@@ -7,14 +7,6 @@ ok(C.detectProvider('sk-ant-abc')==='anthropic','detect ant');ok(C.detectProvide
 ok(C.PROVIDERS.filter(p=>p.tier==='free').length>=3,'free providers');
 ok(C.PROVIDERS.filter(p=>p.tier==='local').length>=6,'local providers');
 ok(C.PROVIDERS[0].tier==='free','free first');
-ok(C.shouldShowAd({audience:'adult',screen:'library'})===true,'ad adult library');
-ok(C.shouldShowAd({audience:'child'})===false,'ad child hidden');
-ok(C.shouldShowAd({audience:'senior'})===false,'ad senior hidden');
-ok(C.shouldShowAd({audience:'sen'})===false,'ad sen hidden');
-ok(C.shouldShowAd({audience:'adult',focus:true})===false,'ad focus hidden');
-ok(C.shouldShowAd({audience:'adult',church:true})===false,'ad church hidden');
-ok(C.shouldShowAd({audience:'adult',paid:true})===false,'ad paid hidden');
-ok(C.shouldShowAd({audience:'adult',screen:'ocr'})===false,'ad ocr screen hidden');
 const stripped=C.stripKeys({docs:[],agents:[{provider:'groq',model:'m',baseUrl:'u',key:'SECRET'}],apiKey:'X'});
 ok(!JSON.stringify(stripped).includes('SECRET')&&!JSON.stringify(stripped).includes('"X"'),'strip keys');
 const card=C.extractBusinessCard('陳大文\nABC 有限公司\n電話 9123 4567\nhello@example.com');
@@ -42,5 +34,6 @@ for(const ch of '掃得清文件简体中文测试Hello')ok(pdfZhStr.includes('<
 ok(!pdfZhStr.includes('Hello Searchable'),'pdf text is CID-encoded not stripped/latin');
 const pdf2=C.buildPdf([{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:'第一頁'},{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:''}]);
 ok(new TextDecoder('latin1').decode(pdf2).includes('/Count 2'),'pdf two pages');
-ok(C.VERSION==='1.1.0','version 1.1.0');
+ok(C.shouldShowAd===undefined,'ad-free: no ad logic');
+ok(C.VERSION==='1.1.1','version 1.1.1');
 console.log(`Node tests: ${n-f}/${n} passed`);process.exit(f?1:0);

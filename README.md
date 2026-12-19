@@ -1,4 +1,5 @@
-# 掃得清 ScanClear Pro by LightSalt v1.1.0
+# 掃得清 ScanClear Pro by LightSalt v1.1.1
+冇廣告版、免費、任何人都可以用。无广告版、免费、任何人都可以用。Ad-free edition, free for everyone to use.
 參考 Microsoft Office Lens（已退役）概念、更強嘅本機優先文件掃描＋OCR：五模式、多頁、增強、繁/簡/英 OCR、名片收據抽取、文件庫、可搜尋 PDF 匯出（繁簡英文字層）、AI 可選校對（免費/本地優先）、桌面批量版。
 ## 點用
 - WebApp：開 `index.html`（或部署 GitHub/Cloudflare Pages）。首次 OCR 要網絡下載 Tesseract.js 引擎，之後離線；圖片唔上載。
