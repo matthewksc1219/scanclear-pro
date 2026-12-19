@@ -118,6 +118,9 @@ def gui():
     root.mainloop()
 
 def main(argv=None):
+    for _s in (sys.stdout, sys.stderr):
+        try: _s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception: pass
     ap = argparse.ArgumentParser(description="掃得清 ScanClear Pro by LightSalt desktop")
     ap.add_argument("--version", action="store_true"); ap.add_argument("--gui", action="store_true")
     ap.add_argument("--ocr", metavar="IMAGE"); ap.add_argument("--lang", default="tra", choices=list(LANGS))
