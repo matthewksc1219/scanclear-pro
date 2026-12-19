@@ -1,4 +1,4 @@
-# 掃得清 ScanClear Pro v1.0.0
+# 掃得清 ScanClear Pro by LightSalt v1.0.0
 參考 Microsoft Office Lens（已退役）概念、更強嘅本機優先文件掃描＋OCR：五模式、多頁、增強、繁/簡/英 OCR、名片收據抽取、文件庫、AI 可選校對（免費/本地優先）、桌面批量版。
 ## 點用
 - WebApp：開 `index.html`（或部署 GitHub/Cloudflare Pages）。首次 OCR 要網絡下載 Tesseract.js 引擎，之後離線；圖片唔上載。
@@ -6,7 +6,7 @@
 - 測試：`node tests/test_core.js && python3 tests/test_desktop.py`
 - 流水線：`python3 scripts/automate.py`
 文件：docs/產品比較.md、docs/平台建議.md、docs/用戶手冊.md、docs/私隱與授權.md。MIT License。
-# 扫得清 ScanClear Pro（简体）
+# 扫得清 ScanClear Pro by LightSalt（简体）
 本机优先文件扫描＋OCR：五模式、多页、增强、繁/简/英 OCR、名片收据抽取、文件库、AI 可选校对（免费/本地优先）、桌面批量版。首次 OCR 需网络下载引擎，之后离线；图片不上传。界面繁/简/英即时切换。
-# ScanClear Pro (English)
+# ScanClear Pro by LightSalt (English)
 Privacy-first document scanning + OCR inspired by the retired Microsoft Lens: five modes, multi-page, enhancement, Traditional/Simplified Chinese + English on-device OCR, card/receipt extraction, library search, optional AI proofreading (free/local first), desktop batch app. First OCR downloads the engine; then offline. Images never leave your device.

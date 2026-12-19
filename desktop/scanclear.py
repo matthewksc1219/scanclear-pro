@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ScanClear Pro desktop: batch OCR (system Tesseract if present) + image-to-PDF/TXT.
+"""掃得清 ScanClear Pro by LightSalt desktop: batch OCR (system Tesseract if present) + image-to-PDF/TXT.
 Honest degradation: if tesseract is missing, OCR commands explain how to install it
 instead of fabricating text. MIT."""
 import argparse, json, os, re, shutil, subprocess, sys
@@ -102,8 +102,8 @@ def batch(folder, out_dir, lang="tra", mode="doc"):
 def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox
-    root = tk.Tk(); root.title("掃得清 ScanClear Pro"); root.geometry("720x520")
-    tk.Label(root, text="掃得清 ScanClear Pro", font=("", 22, "bold")).pack(pady=16)
+    root = tk.Tk(); root.title("掃得清 ScanClear Pro by LightSalt"); root.geometry("720x520")
+    tk.Label(root, text="掃得清 ScanClear Pro by LightSalt", font=("", 22, "bold")).pack(pady=16)
     tk.Label(root, text="一般模式：揀資料夾 → 一鍵批量 OCR＋PDF\n進階：用指令版 --help 睇全部選項", font=("", 14)).pack(pady=8)
     status = tk.Label(root, text="", wraplength=640); status.pack(pady=10)
     def run():
@@ -118,7 +118,7 @@ def gui():
     root.mainloop()
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="ScanClear Pro desktop")
+    ap = argparse.ArgumentParser(description="掃得清 ScanClear Pro by LightSalt desktop")
     ap.add_argument("--version", action="store_true"); ap.add_argument("--gui", action="store_true")
     ap.add_argument("--ocr", metavar="IMAGE"); ap.add_argument("--lang", default="tra", choices=list(LANGS))
     ap.add_argument("--batch", metavar="FOLDER"); ap.add_argument("--out", default="scanclear-out")
@@ -126,7 +126,7 @@ def main(argv=None):
     ap.add_argument("--pdf", nargs="+", metavar="IMAGE"); ap.add_argument("--pdf-out", default="combined.pdf")
     ap.add_argument("--check", action="store_true", help="check tesseract availability")
     a = ap.parse_args(argv)
-    if a.version: print("ScanClear Pro", VERSION); return 0
+    if a.version: print("掃得清 ScanClear Pro by LightSalt", VERSION); return 0
     if a.check:
         exe = shutil.which("tesseract"); print("tesseract:", exe or "NOT FOUND（OCR 需先安裝，見說明）"); return 0 if exe else 2
     if a.gui: gui(); return 0
