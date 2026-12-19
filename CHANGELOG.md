@@ -1,5 +1,6 @@
 # Changelog
-## 未發布 (2026-12-19)
+## v1.1.0 (2026-12-19)
+- 可搜尋 PDF 匯出：OCR 文字以隱形文字層嵌入 PDF（Type0 Identity-H＋ToUnicode CMap），繁體、簡體、英文都可喺閱讀器搜尋／複製；全程本機生成、唔上傳，唔使再靠 TXT 做中文搜尋。未做 OCR 時匯出會提示 PDF 只有圖片。
 - 英文名更新為「ScanClear Pro by LightSalt」，全名「掃得清 ScanClear Pro by LightSalt」（中文主名）；倉庫名、URL、識別碼不變。
 ## v1.0.0 (2026-12-19)
 - WebApp/PWA：五模式掃描、多頁、增強、繁簡英本機 OCR（Tesseract.js）、名片/收據抽取、文件庫搜尋、PDF/TXT/MD/PNG/JPG/CSV 匯出、列印、朗讀。

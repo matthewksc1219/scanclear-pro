@@ -30,6 +30,17 @@ ok(C.otsuThreshold([0,0,0,255,255,255])>=0,'otsu');
 const px=C.enhancePixel(100,150,200,'gray',0,0);ok(px[0]===px[1]&&px[1]===px[2],'gray pixel');
 const pdf=C.buildPdf([{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:'Hello (World)'}]);
 ok(new TextDecoder().decode(pdf.slice(0,8)).startsWith('%PDF-1.4'),'pdf header');
-ok(new TextDecoder().decode(pdf).includes('Hello'),'pdf text layer');
+ok(new TextDecoder('latin1').decode(pdf).includes('/ToUnicode'),'pdf text layer (CID+ToUnicode)');
 ok(C.OCR_LANGS['chi_tra+eng']==='chi_tra+eng','ocr lang');
+/* searchable PDF: zh-Hant/zh-Hans/en text layer via ToUnicode */
+const pdfZh=C.buildPdf([{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:'掃得清文件\n简体中文测试\nHello Searchable 123'}]);
+const pdfZhStr=new TextDecoder('latin1').decode(pdfZh);
+ok(pdfZhStr.includes('/ToUnicode'),'pdf has ToUnicode CMap');
+ok(pdfZhStr.includes('/Identity-H'),'pdf Identity-H encoding');
+ok(pdfZhStr.includes('3 Tr'),'pdf invisible text render mode');
+for(const ch of '掃得清文件简体中文测试Hello')ok(pdfZhStr.includes('<'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')+'>'),'ToUnicode maps '+ch);
+ok(!pdfZhStr.includes('Hello Searchable'),'pdf text is CID-encoded not stripped/latin');
+const pdf2=C.buildPdf([{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:'第一頁'},{jpeg:new Uint8Array([255,216,255,217]),width:100,height:140,text:''}]);
+ok(new TextDecoder('latin1').decode(pdf2).includes('/Count 2'),'pdf two pages');
+ok(C.VERSION==='1.1.0','version 1.1.0');
 console.log(`Node tests: ${n-f}/${n} passed`);process.exit(f?1:0);

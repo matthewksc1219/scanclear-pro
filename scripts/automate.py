@@ -33,7 +33,7 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             p = os.path.join(dp, fn); z.write(p, os.path.relpath(p, ROOT))
 sha = hashlib.sha256(open(out, "rb").read()).hexdigest()
 open(out + ".sha256", "w").write(sha + "  ScanClearPro.zip\n")
-manifest = {"name": "掃得清 ScanClear Pro by LightSalt", "version": "1.0.0", "zip_sha256": sha, "tests_passed": bool(ok)}
+manifest = {"name": "掃得清 ScanClear Pro by LightSalt", "version": "1.1.0", "zip_sha256": sha, "tests_passed": bool(ok)}
 json.dump(manifest, open(os.path.join(ROOT, "manifest.json"), "w"), indent=2)
 print("合併報告：測試", "通過" if ok else "失敗", "| zip SHA-256", sha)
 sys.exit(0 if ok else 1)

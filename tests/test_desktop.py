@@ -10,7 +10,7 @@ ok(card["email"]=="hello@example.com","card email"); ok("9123" in card["phone"],
 rec=s.extract_receipt("茶餐廳\n2026-12-19\n總額 HK$128.00")
 ok("128.00" in rec["total"],"receipt total"); ok(rec["date"]=="2026-12-19","receipt date")
 ok(s.extract_receipt("無")["total"] is None,"no fake total")
-ok(s.VERSION=="1.0.0","version")
+ok(s.VERSION=="1.1.0","version")
 try:
     s.ocr_image("/nonexistent.png")
     ok(False,"ocr should fail honestly without tesseract/file")

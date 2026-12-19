@@ -120,9 +120,11 @@ $('#expMd').onclick=()=>download(baseName()+'.md',new Blob([C.toMarkdown({title:
 $('#expCsv').onclick=()=>download(baseName()+'.csv',new Blob(['\ufeff'+C.toCsv(C.textToTableRows($('#ocrText').value))],{type:'text/csv'}));
 async function pageJpeg(p){const img=await loadImg(p.dataUrl);const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
  cv.getContext('2d').drawImage(img,0,0);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.9));
- return{jpeg:new Uint8Array(await blob.arrayBuffer()),width:img.width,height:img.height,text:$('#ocrText').value};}
+ return{jpeg:new Uint8Array(await blob.arrayBuffer()),width:img.width,height:img.height,text:''};}
 $('#expPdf').onclick=async()=>{if(!pages.length)return;const ps=[];for(const p of pages)ps.push(await pageJpeg(p));
- download(baseName()+'.pdf',new Blob([C.buildPdf(ps)],{type:'application/pdf'}));};
+ ps[0].text=$('#ocrText').value; // searchable text layer once, on page 1 (OCR text is whole-document)
+ download(baseName()+'.pdf',new Blob([C.buildPdf(ps)],{type:'application/pdf'}));
+ $('#status').textContent=t(ps[0].text.trim()?'pdfDone':'pdfNoText');};
 $('#expPng').onclick=async()=>{if(pages[0])download(baseName()+'.png',await(await fetch(pages[0].dataUrl)).blob());};
 $('#expJpg').onclick=async()=>{if(pages[0])download(baseName()+'.jpg',await(await fetch(pages[0].dataUrl)).blob());};
 $('#printBtn').onclick=()=>{const w=window.open('');w.document.write(pages.map(p=>`<img src="${p.dataUrl}" style="width:100%">`).join('')+'<pre>'+$('#ocrText').value.replace(/</g,'&lt;')+'</pre>');w.document.close();w.print();};
